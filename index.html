@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angavia Brand Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #091f5b;
+    --blue: #29759c;
+    --sand: #ebe2d3;
+    --sky: #c8dae8;
+    --white: #ffffff;
+    --bg: #f7f5f1;
+    --done-bg: #d5e8d4;
+    --done-text: #2d6a2e;
+    --progress-bg: #daeaf3;
+    --progress-text: #1a5f82;
+    --pending-bg: #ededeb;
+    --pending-text: #999;
+    --card-bg: #ffffff;
+    --card-border: rgba(200, 218, 232, 0.6);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-weight: 400;
+    line-height: 1.625;
+    color: var(--navy);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--navy);
+    padding: 40px 0 32px;
+  }
+  .header .container {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    position: relative;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .header-brand img.logomark {
+    height: 36px; width: auto;
+    filter: brightness(0) invert(1); opacity: 0.9;
+  }
+  .header-brand img.logotype {
+    height: 20px; width: auto;
+    filter: brightness(0) invert(1) sepia(1) saturate(0) brightness(0.92) contrast(1.1);
+    opacity: 0.9;
+  }
+  .header-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px; font-weight: 300;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--sky);
+    opacity: 0.5;
+  }
+  .header-right { text-align: right; }
+  .header-week {
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--sky); opacity: 0.6;
+  }
+  .header-date {
+    font-size: 16px; font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-top: 2px;
+  }
+
+  /* ── Section ── */
+  .section { padding: 40px 0; }
+  .section + .section { border-top: 1px solid rgba(200, 218, 232, 0.5); }
+  .section-label {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 4px;
+  }
+  .section-label .plus { margin-right: 6px; font-weight: 300; }
+  .section-title {
+    font-size: 24px; font-weight: 300;
+    letter-spacing: 0.12em; color: var(--navy);
+    margin-bottom: 2px;
+  }
+  .section-subtitle {
+    font-size: 13px; font-weight: 400;
+    color: var(--blue); letter-spacing: 0.04em;
+    margin-bottom: 28px;
+  }
+
+  /* ── Progress bar (bottom) ── */
+  .progress-section {
+    background: var(--navy);
+    padding: 32px 0;
+  }
+  .progress-bar-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .progress-bar-label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .progress-section .section-label {
+    color: var(--sky);
+    opacity: 0.7;
+  }
+  .progress-bar-title {
+    font-size: 18px; font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+  .progress-bar-pct {
+    font-size: 36px; font-weight: 200;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    line-height: 1;
+  }
+  .progress-bar-pct span {
+    font-size: 14px; font-weight: 300;
+    letter-spacing: 0.1em;
+    vertical-align: top; margin-left: 1px;
+  }
+  .progress-bar-outer {
+    width: 100%; height: 6px;
+    background: rgba(200, 218, 232, 0.2);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .progress-bar-inner {
+    height: 100%; width: 25%;
+    background: var(--sky);
+    border-radius: 1px;
+  }
+  .progress-bar-note {
+    font-size: 12px; font-weight: 300;
+    color: var(--sky);
+    letter-spacing: 0.02em;
+    margin-top: 10px;
+    opacity: 0.8;
+  }
+
+  /* ── Info bar ── */
+  .info-bar {
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(200, 218, 232, 0.5);
+  }
+  .info-bar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .info-bar-left { flex: 1; }
+  .info-bar-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .info-bar-date {
+    font-size: 16px; font-weight: 400;
+    color: var(--navy);
+    letter-spacing: 0.06em;
+  }
+  .info-bar-week {
+    font-size: 11px; font-weight: 500;
+    color: var(--blue);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  /* ── Two-track layout ── */
+  .two-track {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 0;
+    align-items: start;
+  }
+  .track { padding: 0 28px; min-width: 0; }
+  .track:first-child { padding-left: 0; }
+  .track:last-child { padding-right: 0; }
+  .track-divider {
+    background: var(--sky);
+    align-self: stretch;
+    opacity: 0.6;
+  }
+  .track-header { margin-bottom: 24px; }
+  .track-title {
+    font-size: 18px; font-weight: 300;
+    letter-spacing: 0.1em; color: var(--navy);
+    margin-bottom: 2px;
+  }
+  .track-subtitle {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.06em; color: var(--blue);
+  }
+
+  /* ── Collapsible (done / planned) ── */
+  details {
+    margin-bottom: 16px;
+    background: var(--card-bg);
+    border-radius: 4px;
+    border: 1px solid var(--card-border);
+    overflow: hidden;
+  }
+  summary {
+    padding: 11px 16px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--blue);
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    display: flex; align-items: center; gap: 8px;
+    transition: background 0.15s;
+  }
+  summary:hover { background: rgba(200, 218, 232, 0.15); }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: '▸'; font-size: 10px;
+    transition: transform 0.2s; display: inline-block;
+  }
+  details[open] > summary::before { transform: rotate(90deg); }
+  .summary-count {
+    font-weight: 400; opacity: 0.5; margin-left: 2px;
+  }
+  .summary-icon {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; flex-shrink: 0;
+  }
+  .summary-icon.done-icon {
+    background: var(--done-bg); color: var(--done-text);
+  }
+  .summary-icon.planned-icon {
+    background: var(--pending-bg); color: var(--pending-text);
+  }
+  .summary-icon.wip-icon {
+    background: var(--progress-bg); color: var(--blue);
+    font-size: 7px;
+  }
+  .wip-details > summary {
+    font-weight: 700;
+    color: var(--progress-text);
+    border-bottom: 2px solid var(--blue);
+    border-radius: 4px 4px 0 0;
+  }
+  .wip-details:not([open]) > summary {
+    border-bottom: none;
+    border-radius: 4px;
+  }
+  .wip-details > .wip-cards {
+    padding: 12px 16px 16px;
+  }
+  .list-items { padding: 2px 16px 12px; }
+  .list-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(200, 218, 232, 0.2);
+    font-size: 12px;
+  }
+  .list-item:last-child { border-bottom: none; }
+  .list-item-name {
+    flex: 1; font-weight: 400;
+    color: var(--navy); letter-spacing: 0.02em;
+  }
+  .list-item-check { color: var(--done-text); font-size: 11px; flex-shrink: 0; }
+  .list-item-circle {
+    width: 6px; height: 6px; border-radius: 50%;
+    border: 1.5px solid var(--pending-text); flex-shrink: 0;
+  }
+  .phase-tag {
+    font-size: 9px; font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--blue);
+    background: rgba(200, 218, 232, 0.35);
+    padding: 1px 6px; border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .list-deliverable {
+    font-size: 10px; font-weight: 500;
+    color: var(--blue); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 7px;
+    background: rgba(200, 218, 232, 0.2);
+    border-radius: 2px; border: 1px solid transparent;
+    cursor: pointer; transition: all 0.15s; flex-shrink: 0;
+  }
+  .list-deliverable:hover {
+    background: rgba(200, 218, 232, 0.45);
+    border-color: var(--sky);
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--card-bg);
+    border-radius: 4px;
+    padding: 16px 18px;
+    border: 1px solid var(--card-border);
+    margin-bottom: 10px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .card:last-child { margin-bottom: 0; }
+  .card:hover {
+    border-color: var(--blue);
+    box-shadow: 0 2px 16px rgba(9, 31, 91, 0.08);
+  }
+  .card-top {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 4px;
+  }
+  .card-title {
+    font-size: 14px; font-weight: 500;
+    letter-spacing: 0.02em; color: var(--navy);
+  }
+  .card-desc {
+    font-size: 12px; font-weight: 400;
+    color: #5a6b8a; letter-spacing: 0.01em;
+    line-height: 1.5; margin-bottom: 10px;
+  }
+  .card-footer {
+    display: flex; align-items: center; gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card-deliverable {
+    font-size: 11px; font-weight: 500;
+    color: var(--blue); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px;
+    background: rgba(41, 117, 156, 0.08);
+    border-radius: 3px; border: 1px solid rgba(41, 117, 156, 0.15);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .card-deliverable:hover {
+    background: rgba(41, 117, 156, 0.15);
+    border-color: var(--blue);
+  }
+  .label-latest {
+    font-size: 9px; font-weight: 600;
+    color: var(--progress-text);
+    background: var(--progress-bg);
+    padding: 1px 5px; border-radius: 2px;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── Mini progress bar in card ── */
+  .card-progress {
+    height: 3px;
+    background: rgba(200, 218, 232, 0.4);
+    border-radius: 2px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  .card-progress-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 2px;
+  }
+
+  /* ── Date tags ── */
+  .card-date {
+    font-size: 11px; font-weight: 400;
+    color: var(--blue); opacity: 0.5;
+    margin-left: auto;
+    letter-spacing: 0.03em;
+  }
+  .item-date {
+    font-size: 10px; font-weight: 500;
+    color: var(--blue); opacity: 0.5;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+  }
+
+  /* ── Flight Timeline ── */
+  .flight-section {
+    padding: 12px 0 14px;
+    border-bottom: 1px solid rgba(200, 218, 232, 0.5);
+  }
+  .flight-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .flight-cap {
+    font-size: 9px;
+    font-weight: 500;
+    color: var(--blue);
+    opacity: 0.45;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .flight-route {
+    position: relative;
+    flex: 1;
+    height: 52px;
+  }
+  .flight-path-past {
+    position: absolute;
+    top: 25px;
+    left: 0;
+    height: 1.5px;
+    background: var(--sky);
+    opacity: 0.5;
+  }
+  .flight-path-future {
+    position: absolute;
+    top: 25px;
+    height: 1.5px;
+    background: var(--blue);
+    opacity: 0.4;
+  }
+  .flight-endpoint {
+    position: absolute;
+    top: 23px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--sky);
+    opacity: 0.5;
+    transform: translateX(-50%);
+  }
+  .fm-dot {
+    position: absolute;
+    top: 22px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+  .fm-dot.done {
+    background: var(--done-text);
+    box-shadow: 0 0 0 2px rgba(45, 106, 46, 0.12);
+  }
+  .fm-dot.wip {
+    background: var(--blue);
+    box-shadow: 0 0 0 2px rgba(41, 117, 156, 0.12);
+  }
+  .fm-dot.target {
+    background: var(--white);
+    border: 1.5px solid var(--blue);
+    box-shadow: 0 0 0 2px rgba(41, 117, 156, 0.08);
+  }
+  .fm-label {
+    position: absolute;
+    transform: translateX(-50%);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+  .fm-label.above { top: 3px; }
+  .fm-label.below { top: 35px; }
+  .fm-label.today-lbl {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--blue);
+    opacity: 0.5;
+  }
+  .flight-plane {
+    position: absolute;
+    top: 25px;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .flight-bird {
+    display: block;
+    height: 20px;
+    width: auto;
+    filter: drop-shadow(0 1px 3px rgba(9, 31, 91, 0.15));
+  }
+
+  /* ── Badge ── */
+  .badge {
+    display: inline-block;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 3px 10px; border-radius: 2px;
+  }
+  .badge-done { background: var(--done-bg); color: var(--done-text); }
+  .badge-progress { background: var(--progress-bg); color: var(--progress-text); }
+  .badge-pending { background: var(--pending-bg); color: var(--pending-text); }
+
+  /* ── Footer ── */
+  .footer {
+    padding: 20px 0;
+  }
+  .footer-legend {
+    display: flex; flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-legend-item {
+    font-size: 11px; font-weight: 400;
+    color: var(--blue); letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .footer-credit {
+    font-size: 10px; font-weight: 300;
+    letter-spacing: 0.15em;
+    color: rgba(41, 117, 156, 0.35);
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  /* ── Print ── */
+  @media print {
+    body { background: white; }
+    .header, .badge, .phase-tag,
+    .progress-section, .progress-bar-outer, .progress-bar-inner, .card,
+    details, summary, .summary-icon,
+    .card-progress, .card-progress-fill,
+    .done-icon, .wip-icon, .planned-icon,
+    .list-item-check, .list-item-circle,
+    .label-latest, .card-deliverable, .list-deliverable,
+    .info-bar, .footer-legend-item .badge,
+    .item-date, .card-date,
+    .flight-path-past, .flight-path-future,
+    .flight-endpoint, .fm-dot, .flight-plane,
+    .flight-section {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    details > .list-items { display: block !important; }
+    details[open] > .wip-cards { display: block !important; }
+    .container { max-width: 100%; padding: 0 20px; }
+    .card { break-inside: avoid; padding: 7px 12px; margin-bottom: 4px; }
+    .card-top { margin-bottom: 1px; }
+    .card-title { font-size: 13px; }
+    .card-desc { margin-bottom: 4px; font-size: 10.5px; line-height: 1.4; }
+    .card-footer { margin-bottom: 0; }
+    .card-progress { margin-top: 4px; }
+    .card-deliverable { padding: 2px 8px; font-size: 10px; }
+    .track-header { break-after: avoid; margin-bottom: 12px; }
+    .track-title { font-size: 16px; }
+    .header { padding: 12px 0 10px; }
+    .header-brand img.logomark { height: 28px; }
+    .header-brand img.logotype { height: 16px; }
+    .header-title { font-size: 12px; }
+    .info-bar { padding: 6px 0; }
+    .flight-section { padding: 6px 0 8px; }
+    .flight-route { height: 44px; }
+    .flight-path-past, .flight-path-future { top: 21px; }
+    .flight-endpoint { top: 19px; }
+    .fm-dot { top: 18px; width: 6px; height: 6px; }
+    .fm-label { font-size: 8px; }
+    .fm-label.above { top: 2px; }
+    .fm-label.below { top: 29px; }
+    .flight-plane { top: 21px; }
+    .flight-bird { height: 16px; }
+    .section { padding: 12px 0; }
+    .footer { padding: 6px 0; }
+    .progress-section { padding: 14px 0; }
+    .progress-bar-title { font-size: 15px; }
+    .progress-bar-pct { font-size: 28px; }
+    .progress-bar-note { font-size: 11px; margin-top: 6px; }
+    details { margin-bottom: 5px; }
+    summary { padding: 6px 12px; font-size: 10px; }
+    .wip-details > .wip-cards { padding: 5px 10px 6px; }
+    .list-items { padding: 2px 12px 6px; }
+    .list-item { padding: 3px 0; font-size: 11px; }
+    /* Single-column layout for print */
+    .two-track { display: block; }
+    .track-divider { display: none; }
+    .track { padding: 0; }
+    .track:last-child {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(200, 218, 232, 0.6);
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HEADER ═══════ -->
+<div class="header">
+  <div class="container">
+    <div class="header-brand">
+      <img src="logomark.png" alt="Angavia" class="logomark">
+      <img src="logotype.png" alt="angavia" class="logotype">
+    </div>
+    <div class="header-center">Brand Hub</div>
+    <div class="header-right">
+      <div class="header-week">Week 7</div>
+      <div class="header-date">2026-02-12</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ FLIGHT TIMELINE ═══════ -->
+<div class="flight-section">
+  <div class="container">
+    <div class="flight-row">
+      <span class="flight-cap">FEB<br>2026</span>
+      <div class="flight-route">
+        <!-- Route lines: past=gray, future=blue -->
+        <div class="flight-path-past" style="width:40.7%"></div>
+        <div class="flight-path-future" style="left:40.7%; right:0"></div>
+        <!-- Endpoints -->
+        <div class="flight-endpoint" style="left:0"></div>
+        <div class="flight-endpoint" style="left:100%"></div>
+        <!-- Feb 3 · 视觉方案定稿 ✅ -->
+        <div class="fm-dot done" style="left:7.4%"></div>
+        <span class="fm-label above" style="left:7.4%">视觉定稿</span>
+        <!-- Feb 4 · 色彩系统 🔄 -->
+        <div class="fm-dot wip" style="left:11.1%"></div>
+        <span class="fm-label below" style="left:11.1%">色彩系统</span>
+        <!-- Feb 10 · LOGO设计 🔄 -->
+        <div class="fm-dot wip" style="left:33.3%"></div>
+        <span class="fm-label above" style="left:33.3%">LOGO</span>
+        <!-- Today · Feb 12 🐦 -->
+        <span class="flight-plane" style="left:40.7%">
+          <img src="bird.png" alt="bird" class="flight-bird">
+        </span>
+        <span class="fm-label below today-lbl" style="left:40.7%">TODAY</span>
+        <!-- Feb 27 · Group N target -->
+        <div class="fm-dot target" style="left:96.3%"></div>
+        <span class="fm-label above" style="left:96.3%">Group N</span>
+      </div>
+      <span class="flight-cap">28</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ TWO-TRACK ═══════ -->
+<div class="section">
+  <div class="container">
+    <div class="two-track">
+
+      <!-- ──── LEFT: Brand Building ──── -->
+      <div class="track">
+        <div class="track-header">
+          <div class="track-title">品牌体系搭建</div>
+          <div class="track-subtitle">Brand Building</div>
+        </div>
+
+        <!-- Done -->
+        <details>
+          <summary>
+            <span class="summary-icon done-icon">✓</span>
+            已完成 Completed <span class="summary-count">5</span>
+          </summary>
+          <div class="list-items">
+            <div class="list-item">
+              <span class="list-item-check">✓</span>
+              <span class="list-item-name">Kickoff 需求沟通</span>
+              <span class="phase-tag">策略</span>
+              <a class="list-deliverable" href="https://www.dropbox.com/scl/fi/sw64zr6gkzew9rxt4yuz4/Kickoff.pdf?rlkey=z6g13bnteaty2nakpnbuh8x8o&dl=0" target="_blank">↗ Kickoff 会议纪要</a>
+            </div>
+            <div class="list-item">
+              <span class="list-item-check">✓</span>
+              <span class="list-item-name">竞品分析 / 产业链分析</span>
+              <span class="phase-tag">策略</span>
+              <a class="list-deliverable" href="https://www.dropbox.com/scl/fi/5oqzc3svbauahxv5u8pz1/Benchmark-1218.pdf?rlkey=he10lwujmfaeythxd75e73zlr&dl=0" target="_blank">↗ Benchmark 1218</a>
+            </div>
+            <div class="list-item">
+              <span class="list-item-check">✓</span>
+              <span class="list-item-name">品牌叙事 / 品牌故事线与宣传策略</span>
+              <span class="phase-tag">策略</span>
+              <a class="list-deliverable" href="https://www.dropbox.com/scl/fi/4ms6k3965d4ea3sh6r3fg/Narrative.pdf?rlkey=dbtjxu4dg8yhjqkpbzqz4yxm3&dl=0" target="_blank">↗ Narrative</a>
+            </div>
+            <div class="list-item">
+              <span class="list-item-check">✓</span>
+              <span class="list-item-name">视觉方向提案</span>
+              <span class="phase-tag">视觉</span>
+              <a class="list-deliverable" href="https://www.dropbox.com/scl/fi/zeotjge5bdgjk3mu0dcbl/Corporate-prez.pdf?rlkey=8gba4b53j14x3x2omrttdmynd&dl=0" target="_blank">↗ Corporate prez</a>
+            </div>
+            <div class="list-item">
+              <span class="list-item-check">✓</span>
+              <span class="list-item-name">视觉方案定稿</span>
+              <span class="phase-tag">视觉</span>
+              <a class="list-deliverable" href="https://www.dropbox.com/scl/fi/zp8tr734wzy8hhj4gk0xg/ANGAVIA-VI.pdf?rlkey=6xoujz987e9ii3dtpwcmbimbi&dl=0" target="_blank">↗ ANGAVIA VI 📌</a>
+            </div>
+          </div>
+        </details>
+
+        <!-- In Progress -->
+        <details class="wip-details" open>
+          <summary>
+            <span class="summary-icon wip-icon">●</span>
+            推进中 In Progress <span class="summary-count">6</span>
+          </summary>
+          <div class="wip-cards">
+            <div class="card">
+              <div class="card-top">
+                <span class="card-title">品牌书</span>
+                <span class="phase-tag">策略</span>
+                <span class="card-date">2026.02</span>
+              </div>
+              <div class="card-desc">在品牌叙事基础上，更多与鸟结合，持续丰富品牌故事线</div>
+              <div class="card-progress"><div class="card-progress-fill" style="width:30%"></div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <span class="card-title">色彩系统</span>
+                <span class="phase-tag">视觉</span>
+                <span class="card-date">2026.02</span>
+              </div>
+              <div class="card-desc">品牌主色系确定，下一步整理规则</div>
+              <div class="card-footer">
+                <a class="card-deliverable" href="https://www.dropbox.com/scl/fi/o9hpf9gc263kgwcg63qow/ANGAVIA-Color.pdf?rlkey=mgbrid84lhdqgub4vwx2bwdwy&dl=0" target="_blank">↗ ANGAVIA Color <span class="label-latest">最新版</span></a>
+              </div>
+              <div class="card-progress"><div class="card-progress-fill" style="width:55%"></div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <span class="card-title">LOGO 设计</span>
+                <span class="phase-tag">视觉</span>
+                <span class="card-date">2026.02</span>
+              </div>
+              <div class="card-desc">Logomark/logotype 已出PNG供客户先用，下一步精修细节并制作正式logo包</div>
+              <div class="card-footer">
+                <a class="card-deliverable" href="https://www.dropbox.com/scl/fi/h72af3exv8s1st7a8v4dd/ANGAVIA-ingredient.zip?rlkey=nfux4j3tbizwngipg284p47a5&dl=0" target="_blank">↗ ANGAVIA ingredient <span class="label-latest">最新版</span></a>
+              </div>
+              <div class="card-progress"><div class="card-progress-fill" style="width:45%"></div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <span class="card-title">字体系统</span>
+                <span class="phase-tag">视觉</span>
+                <span class="card-date">2026.02</span>
+              </div>
+              <div class="card-desc">Hanken Grotesk 排版规范完善中</div>
+              <div class="card-progress"><div class="card-progress-fill" style="width:50%"></div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <span class="card-title">视觉手册 Brand Guidelines</span>
+                <span class="phase-tag">视觉</span>
+                <span class="card-date">2026.04</span>
+              </div>
+              <div class="card-desc">视觉规范编制中，统一品牌应用标准</div>
+              <div class="card-progress"><div class="card-progress-fill" style="width:30%"></div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <span class="card-title">行业研究</span>
+                <span class="phase-tag">策略</span>
+                <span class="card-date">持续</span>
+              </div>
+              <div class="card-desc">持续性行业监测，定期出行业研究报告</div>
+              <div class="card-progress"><div class="card-progress-fill" style="width:60%"></div></div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Planned -->
+        <details>
+          <summary>
+            <span class="summary-icon planned-icon">○</span>
+            规划中 Planned <span class="summary-count">9</span>
+          </summary>
+          <div class="list-items">
+            <div class="list-item">
+              <span class="list-item-circle"></span>
+              <span class="list-item-name">PPT 演示模板</span>
+              <span class="phase-tag">延展</span>
+              <span class="item-date">2026.03</span>
+            </div>
+            <div class="list-item">
+              <span class="list-item-circle"></span>
+              <span class="list-item-name">名片与信纸设计</span>
+              <span class="phase-tag">延展</span>
+              <span class="item-date">2026.05</span>
+            </div>
+            <div class="list-item">
+              <span class="list-item-circle"></span>
+              <span class="list-item-name">产品展示材料模板</span>
+              <span class="phase-tag">延展</span>
+              <span class="item-date">2026.05</span>
+            </div>
+            <div class="list-item">
+              <span class="list-item-circle"></span>
+              <span class="list-item-name">官网视觉设计</span>
+              <span class="phase-tag">延展</span>
+              <span class="item-date">2026.07</span>
+            </div>
+            <div class="list-item">
+              <span class="list-item-circle"></span>
+              <span class="list-item-name">社交媒体视觉模板</span>
+              <span class="phase-tag">延展</span>
+              <span class="item-date">2026.07</span>
+            </div>
+            <div class="list-item">
+              <span class="list-item-circle"></span>
+              <span class="list-item-name">完整品牌手册</span>
+              <span class="phase-tag">指南</span>
+              <span class="item-date">2026.09</span>
+            </div>
+            <div class="list-item">
+              <span class="list-item-circle"></span>
+              <span class="list-item-name">品牌使用规范</span>
+              <span class="phase-tag">指南</span>
+              <span class="item-date">2026.09</span>
+            </div>
+            <div class="list-item">
+              <span class="list-item-circle"></span>
+              <span class="list-item-name">物料制作指导</span>
+              <span class="phase-tag">落地</span>
+              <span class="item-date">2026.11</span>
+            </div>
+            <div class="list-item">
+              <span class="list-item-circle"></span>
+              <span class="list-item-name">媒体应用规范</span>
+              <span class="phase-tag">落地</span>
+              <span class="item-date">2026.11</span>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Divider -->
+      <div class="track-divider"></div>
+
+      <!-- ──── RIGHT: Project Support ──── -->
+      <div class="track">
+        <div class="track-header">
+          <div class="track-title">专项工作</div>
+          <div class="track-subtitle">Project Support</div>
+        </div>
+
+        <!-- Done -->
+        <details>
+          <summary>
+            <span class="summary-icon done-icon">✓</span>
+            已完成 Completed <span class="summary-count">5</span>
+          </summary>
+          <div class="list-items">
+            <div class="list-item">
+              <span class="list-item-check">✓</span>
+              <span class="list-item-name">P1 · Sidan 项目报价方案</span>
+            </div>
+            <div class="list-item">
+              <span class="list-item-check">✓</span>
+              <span class="list-item-name">P2 · Pipeline Inspection 天然气巡查</span>
+            </div>
+            <div class="list-item">
+              <span class="list-item-check">✓</span>
+              <span class="list-item-name">P3 · A-10E / A-10J 技术展示资料</span>
+              <a class="list-deliverable" href="https://www.dropbox.com/scl/fo/4jq7isdaajc1vqxacmzx4/AI34Y-YnxfXalVROhzHDSXI?rlkey=jj86dlim3fxz21s1gazw8mx7y&dl=0" target="_blank">↗ Final PDF / PPT</a>
+            </div>
+            <div class="list-item">
+              <span class="list-item-check">✓</span>
+              <span class="list-item-name">P4 · Elevator Pitch 企业演示</span>
+            </div>
+            <div class="list-item">
+              <span class="list-item-check">✓</span>
+              <span class="list-item-name">P5 · 北京办公室品牌用色方案</span>
+              <a class="list-deliverable" href="https://www.dropbox.com/scl/fi/h72af3exv8s1st7a8v4dd/ANGAVIA-ingredient.zip?rlkey=nfux4j3tbizwngipg284p47a5&dl=0" target="_blank">↗ ANGAVIA ingredient</a>
+            </div>
+          </div>
+        </details>
+
+        <!-- In Progress -->
+        <details class="wip-details" open>
+          <summary>
+            <span class="summary-icon wip-icon">●</span>
+            推进中 In Progress <span class="summary-count">1</span>
+          </summary>
+          <div class="wip-cards">
+            <div class="card">
+              <div class="card-top">
+                <span class="card-title">P6 · Group N 展示资料</span>
+                <span class="card-date">02.27</span>
+              </div>
+              <div class="card-progress"><div class="card-progress-fill" style="width:10%"></div></div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Planned -->
+        <details>
+          <summary>
+            <span class="summary-icon planned-icon">○</span>
+            规划中 Planned <span class="summary-count">2</span>
+          </summary>
+          <div class="list-items">
+            <div class="list-item">
+              <span class="list-item-circle"></span>
+              <span class="list-item-name">P7 · 公司宣传介绍资料（完整版）</span>
+              <span class="item-date">03.06</span>
+            </div>
+            <div class="list-item">
+              <span class="list-item-circle"></span>
+              <span class="list-item-name">P8 · 单页公司介绍</span>
+              <span class="item-date">03.13</span>
+            </div>
+          </div>
+        </details>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ PROGRESS BAR ═══════ -->
+<div class="section progress-section">
+  <div class="container">
+    <div class="progress-bar-row">
+      <div class="progress-bar-label">
+        <span class="section-label" style="margin-bottom:0;"><span class="plus">+</span> Brand System Progress</span>
+        <span class="progress-bar-title">品牌体系搭建进度</span>
+      </div>
+      <div class="progress-bar-pct">30<span>%</span></div>
+    </div>
+    <div class="progress-bar-outer">
+      <div class="progress-bar-inner" style="width:30%"></div>
+    </div>
+    <div class="progress-bar-note">策略阶段基本完成，视觉系统方向确立，正在深化完善各子系统</div>
+  </div>
+</div>
+
+<!-- ═══════ FOOTER ═══════ -->
+<div class="footer">
+  <div class="container">
+    <div class="footer-credit">Designed by Royalties for Angavia</div>
+  </div>
+</div>
+
+</body>
+</html>
